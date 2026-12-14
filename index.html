@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fi" data-time="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#abd7d3">
+  <meta name="description" content="Lähde Kolin rantametsään. Kuuntele Pielisen aaltoja, etsi eläimiä ja katsele revontulia interaktiivisessa järvimaisemassa.">
+  <title>Nordic Forest – Kolin rantametsä</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/forest.svg">
+  <link rel="preload" href="./assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./js/scene.js"></script>
+  <script defer src="./js/sound.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24">
+      <path d="M12 5.2C9.4 3.6 6.1 3.6 2 4.4v15c4.1-.8 7.4-.8 10 .8 2.6-1.6 5.9-1.6 10-.8v-15c-4.1-.8-7.4-.8-10 .8Zm0 0v15"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.3"/>
+      <path d="M12 1.6v2.2m0 16.4v2.2M1.6 12h2.2m16.4 0h2.2M4.6 4.6l1.6 1.6m11.6 11.6 1.6 1.6m-14.8 0 1.6-1.6M17.8 6.2l1.6-1.6"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24">
+      <path d="M21.3 14.8A9.6 9.6 0 0 1 9.1 2.6a9.6 9.6 0 1 0 12.2 12.2Z"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+    </symbol>
+    <symbol id="pause" viewBox="0 0 24 24">
+      <path d="M8.2 5v14m7.6-14v14" stroke-width="3.2"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24">
+      <path d="m7 4.5 12 7.5-12 7.5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>
+    </symbol>
+    <symbol id="shrink" viewBox="0 0 24 24">
+      <path d="M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.4 4.5L19 7" stroke-width="2.6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-width="2.5"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7 7 7-7-7-7"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.5 7M4 4.5V10h5.5"/></symbol>
+    <symbol id="paw" viewBox="0 0 24 24">
+      <g fill="currentColor" stroke="none">
+        <ellipse cx="9.1" cy="5.6" rx="2.25" ry="3.35" transform="rotate(-13 9 5)"/>
+        <ellipse cx="15.3" cy="5.6" rx="2.25" ry="3.35" transform="rotate(13 15 5)"/>
+        <ellipse cx="3.9" cy="10.1" rx="2.15" ry="3.1" transform="rotate(-24 4 10)"/>
+        <ellipse cx="20.2" cy="10.1" rx="2.15" ry="3.1" transform="rotate(24 20 10)"/>
+        <path d="M5 18.4c0-3.1 4.1-8 7-8s7 4.9 7 8c0 2.4-1.5 3.4-3.2 3.4-1.5 0-2.6-1-3.8-1s-2.3 1-3.8 1C6.5 21.8 5 20.8 5 18.4Z"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <main class="forest">
+    <header class="title-block">
+      <div class="crest" aria-hidden="true">
+        <svg viewBox="0 0 82 48" fill="currentColor">
+          <path id="spruce" d="M41 1c-1.2 6.5-4.2 12.1-8.3 16.7l4.6-1.4A35 35 0 0 1 28.7 27l6.6-2a44 44 0 0 1-10.6 11q6.3-.1 14.6-3l-.2 10.1h3.8L42.7 33q8.3 2.9 14.6 3a44 44 0 0 1-10.6-11l6.6 2a35 35 0 0 1-8.6-10.7l4.6 1.4C45.2 13.1 42.2 7.5 41 1Z"/>
+          <use href="#spruce" transform="translate(-7 13) scale(.67)"/>
+          <use href="#spruce" transform="translate(34 13) scale(.67)"/>
+          <path d="M10 44q30-4 62 0-33-1-62 0Z"/>
+        </svg>
+      </div>
+      <h1 lang="en">Nordic Forest</h1>
+      <p id="invitation">Klikkaa eläimiä ja täydennä eläinkirjasi.</p>
+      <span class="mobile-place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Koli, Suomi</span>
+    </header>
+
+    <div class="toolbar">
+      <button type="button" class="glass book-button" id="open-book" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+        <span>Eläinkirja</span> <span class="count" id="count">0/4</span>
+      </button>
+      <div class="glass time-switch" role="group" aria-label="Vuorokaudenaika">
+        <button type="button" id="day" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="#sun"/></svg>Päivä
+        </button>
+        <button type="button" id="night" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#moon"/></svg>Yö
+        </button>
+      </div>
+    </div>
+
+    <section class="stage" aria-label="Eläimet Pielisen maisemassa">
+      <picture aria-hidden="true">
+        <source media="(max-aspect-ratio: 2/3)" srcset="./assets/images/koli-portrait.webp">
+        <source media="(max-aspect-ratio: 5/4)" srcset="./assets/images/koli-square.webp">
+        <img class="backdrop" src="./assets/images/koli.webp" fetchpriority="high" alt="">
+      </picture>
+      <picture aria-hidden="true">
+        <source media="(max-aspect-ratio: 2/3)" srcset="./assets/images/koli-portrait-night.webp">
+        <source media="(max-aspect-ratio: 5/4)" srcset="./assets/images/koli-square-night.webp">
+        <img class="backdrop moonlight" src="./assets/images/koli-night.webp" fetchpriority="low" alt="">
+      </picture>
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <canvas id="lake" aria-hidden="true"></canvas>
+      <canvas id="air" aria-hidden="true"></canvas>
+      <button type="button" class="animal fox" data-id="fox" aria-label="Kettu" aria-haspopup="dialog">
+        <img src="./assets/images/fox.webp" width="460" height="522" alt="" draggable="false">
+        <span class="marker" aria-hidden="true"><svg class="icon"><use href="#plus"/></svg></span>
+      </button>
+      <button type="button" class="animal swan" data-id="swan" aria-label="Laulujoutsen" aria-haspopup="dialog">
+        <img src="./assets/images/swan.webp" width="460" height="385" alt="" draggable="false">
+        <span class="marker" aria-hidden="true"><svg class="icon"><use href="#plus"/></svg></span>
+      </button>
+      <button type="button" class="animal moose" data-id="moose" aria-label="Hirvi" aria-haspopup="dialog">
+        <img src="./assets/images/moose.webp" width="530" height="544" alt="" draggable="false">
+        <span class="marker" aria-hidden="true"><svg class="icon"><use href="#plus"/></svg></span>
+      </button>
+      <button type="button" class="animal owl" data-id="owl" aria-label="Helmipöllö" aria-haspopup="dialog" disabled>
+        <img src="./assets/images/owl.webp" width="284" height="460" alt="" draggable="false">
+        <span class="marker" aria-hidden="true"><svg class="icon"><use href="#plus"/></svg></span>
+      </button>
+    </section>
+
+    <footer class="controls">
+      <div class="location">
+        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+        <div>Koli, Suomi<small>63°06′ N &nbsp;29°48′ E</small></div>
+      </div>
+      <button class="sound" id="sound" type="button" role="switch" aria-checked="false">
+        <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Luonnonäänet</span>
+        <span class="track" aria-hidden="true"></span>
+      </button>
+      <div class="view-controls">
+        <button class="round" type="button" id="motion" aria-label="Pysäytä animaatiot">
+          <svg class="icon" aria-hidden="true"><use href="#pause"/></svg>
+        </button>
+        <button class="round" type="button" id="fullscreen" aria-label="Koko näyttö">
+          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+        </button>
+      </div>
+    </footer>
+    <p id="message" role="status" aria-live="polite"></p>
+    <noscript>Ota JavaScript käyttöön, jotta voit tutkia metsää ja kuunnella luonnonääniä.</noscript>
+  </main>
+
+  <dialog id="guide" aria-labelledby="modal-heading">
+    <div class="sheet">
+      <button class="round close" type="button" aria-label="Sulje" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+      </button>
+      <div id="page"></div>
+    </div>
+  </dialog>
+</body>
+</html>
