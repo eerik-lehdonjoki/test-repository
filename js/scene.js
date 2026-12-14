@@ -386,7 +386,11 @@ const ForestScene = (() => {
       this.observer = new ResizeObserver(this.resize);
       this.observer.observe(stage);
       this.observer.observe(document.querySelector(".title-block"));
+      // In WebKit a deferred script can run before a slow stylesheet has
+      // supplied the stage coordinates. Repeat layout when resources settle.
       window.addEventListener("resize", this.resize);
+      window.addEventListener("load", this.resize, {once: true});
+      document.fonts.ready.then(this.resize);
       stage.addEventListener("click", event => this.splash(event));
       document.addEventListener("visibilitychange", () => {
         this.last = 0;
@@ -399,8 +403,9 @@ const ForestScene = (() => {
 
     resize() {
       const style = getComputedStyle(this.stage);
-      this.layout = layouts[style.getPropertyValue("--layout").trim()];
-      if (!this.stage.clientWidth || !this.stage.clientHeight) return;
+      const layout = layouts[style.getPropertyValue("--layout").trim()];
+      if (!layout || !this.stage.clientWidth || !this.stage.clientHeight) return;
+      this.layout = layout;
       const heading = document.querySelector(".title-block").getBoundingClientRect();
       this.safeY = (heading.bottom + 5 - this.stage.getBoundingClientRect().top) / this.stage.clientHeight;
       this.width = this.stage.clientWidth;
@@ -455,7 +460,7 @@ const ForestScene = (() => {
     }
 
     splash(event) {
-      if (event.target !== this.stage || this.paused) return;
+      if (!this.path || event.target !== this.stage || this.paused) return;
       const bounds = this.stage.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width;
       const y = (event.clientY - bounds.top) / bounds.height;

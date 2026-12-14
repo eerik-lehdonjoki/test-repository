@@ -18,7 +18,7 @@ Löydöt tallentuvat saman selaimen paikalliseen muistiin. Jos selain estää ta
 
 ## Esikatselu omalla koneella
 
-Pura ZIP-tiedosto ja avaa `index.html`. Saat käyttöön myös äänimaisemien pehmeät siirtymät käyttämällä paikallista verkkopalvelinta. Jos koneellasi on Python 3, suorita projektin juurikansiossa
+Pura ZIP-tiedosto. Käytä paikallista verkkopalvelinta, jotta fontit ja äänimaisemien pehmeät siirtymät toimivat luotettavasti. Jos koneellasi on Python 3, suorita `index.html`-tiedoston sisältävässä kansiossa
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
